@@ -1,0 +1,11 @@
+# Exclude Flutter desktop C++ and CMake files from GitHub language statistics.
+*.cc -linguist-detectable
+*.cpp -linguist-detectable
+*.cxx -linguist-detectable
+*.hpp -linguist-detectable
+CMakeLists.txt -linguist-detectable
+*.cmake -linguist-detectable
+
+/windows/runner/flutter_window.h -linguist-detectable
+/windows/runner/utils.h -linguist-detectable
+/windows/runner/win32_window.h -linguist-detectable
