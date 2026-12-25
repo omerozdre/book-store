@@ -1,3 +1,4 @@
+import 'package:book_store/core/constants/app_strings.dart';
 import 'package:book_store/core/network/dio_client.dart';
 import 'package:book_store/features/books/data/repositories/books_repository.dart';
 import 'package:book_store/features/books/data/services/books_api_service.dart';
@@ -21,7 +22,7 @@ class MyApp extends StatelessWidget {
     final repository = BooksRepository(apiService);
 
     return MaterialApp(
-      title: 'Book Store',
+      title: AppStrings.appTitle,
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
       home: BlocProvider(
         create: (_) => BooksCubit(repository),

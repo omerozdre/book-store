@@ -4,6 +4,14 @@ class Book {
   final List<String> authorName;
   final int? coverI;
 
+  String? get mediumCoverUrl => coverI == null
+      ? null
+      : 'https://covers.openlibrary.org/b/id/$coverI-M.jpg';
+
+  String? get largeCoverUrl => coverI == null
+      ? null
+      : 'https://covers.openlibrary.org/b/id/$coverI-L.jpg';
+
   const Book({
     this.key,
     this.title,

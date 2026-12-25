@@ -1,5 +1,9 @@
+import 'package:book_store/core/constants/app_strings.dart';
+import 'package:book_store/core/extensions/navigation_extension.dart';
 import 'package:book_store/features/books/presentation/cubit/books_cubit.dart';
 import 'package:book_store/features/books/presentation/cubit/books_state.dart';
+import 'package:book_store/features/books/presentation/views/book_detail_view.dart';
+import 'package:book_store/features/books/presentation/widgets/book_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -11,7 +15,6 @@ class BookListView extends StatefulWidget {
 }
 
 class _BookListViewState extends State<BookListView> {
-  final _title = 'Book Store';
   final TextEditingController _controller = TextEditingController();
 
   @override
@@ -27,7 +30,7 @@ class _BookListViewState extends State<BookListView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_title)),
+      appBar: AppBar(title: const Text(AppStrings.appTitle)),
       body: Column(
         children: [
           Padding(
@@ -49,26 +52,34 @@ class _BookListViewState extends State<BookListView> {
               builder: (context, state) {
                 return switch (state) {
                   BooksInitial() => const Center(
-                    child: Text('Bir kitap arayın'),
+                    child: Text(AppStrings.searchHint),
                   ),
                   BooksLoading() => const Center(
                     child: CircularProgressIndicator(),
                   ),
-                  BooksEmpty() => const Center(child: Text('Sonuç bulunamadı')),
+                  BooksEmpty() => const Center(
+                    child: Text(AppStrings.emptyBooks),
+                  ),
                   BooksError(message: final message) => Center(
-                    child: Text(
-                      message,
-                    ), // + Tekrar dene butonu (onPressed: _search)
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(message),
+                        const SizedBox(height: 8),
+                        ElevatedButton(
+                          onPressed: _search,
+                          child: const Text(AppStrings.retry),
+                        ),
+                      ],
+                    ),
                   ),
                   BooksLoaded(books: final books) => ListView.builder(
                     itemCount: books.length,
                     itemBuilder: (context, index) {
                       final book = books[index];
-                      return Card(
-                        child: ListTile(
-                          title: Text(book.title ?? 'İsimsiz kitap'),
-                          // subtitle: yazarlar, leading: kapak veya ikon
-                        ),
+                      return BookCard(
+                        book,
+                        onTap: () => context.pushPage(BookDetailView(book)),
                       );
                     },
                   ),
